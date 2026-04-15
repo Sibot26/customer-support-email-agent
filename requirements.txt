@@ -1,0 +1,42 @@
+# Python 3.12
+
+# ── Core ───────────────────────────────────────────────────────────────────────
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+python-dotenv>=1.0.0
+
+# ── Auth ───────────────────────────────────────────────────────────────────────
+python-jose[cryptography]>=3.3.0
+bcrypt>=4.0.0
+
+# ── LangChain / LangGraph ──────────────────────────────────────────────────────
+langchain>=0.1.0
+langchain-core>=0.1.0
+langchain-text-splitters>=0.0.1
+langchain-community>=0.0.0
+langgraph>=0.1.0
+
+# ── LLM Providers (install the one(s) you need) ───────────────────────────────
+langchain-openai>=0.1.0          # LLM_PROVIDER=openai
+langchain-anthropic>=0.1.0       # LLM_PROVIDER=anthropic
+# langchain-ollama>=0.1.0        # LLM_PROVIDER=ollama (uncomment if needed)
+
+# ── Vector Database / RAG ─────────────────────────────────────────────────────
+faiss-cpu>=1.7.0
+
+# ── Database ───────────────────────────────────────────────────────────────────
+aiosqlite>=0.19.0
+
+# ── Scheduling ────────────────────────────────────────────────────────────────
+apscheduler>=3.10.0
+sqlalchemy>=2.0.0
+
+# ── HTTP ───────────────────────────────────────────────────────────────────────
+httpx>=0.25.0
+python-multipart>=0.0.6
+
+# ── Dev / Testing ─────────────────────────────────────────────────────────────
+pytest>=7.4.0
+pytest-asyncio>=0.21.0

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Agent Tester - Customer Support</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📧 Email Agent Tester</h1>
+                <nav class="nav">
+                    <a href="/" class="nav-link active">Tester</a>
+                    <a href="/inbox.html" class="nav-link">Inbox</a>
+                    <a href="/review.html" class="nav-link">Review</a>
+                    <a href="/dashboard.html" class="nav-link">Dashboard</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel: Form -->
+            <div class="panel left-panel">
+                <h2>Mock Email Form</h2>
+
+                <!-- Quick Templates -->
+                <div class="templates-section">
+                    <h3>Quick Templates</h3>
+                    <div class="template-buttons">
+                        <button class="template-btn" data-template="billing-duplicate">
+                            💰 Billing
+                        </button>
+                        <button class="template-btn" data-template="refund-request">
+                            🔄 Refund
+                        </button>
+                        <button class="template-btn" data-template="technical-issue">
+                            🔧 Technical
+                        </button>
+                        <button class="template-btn" data-template="complaint-poor-service">
+                            😡 Complaint
+                        </button>
+                        <button class="template-btn" data-template="general-inquiry">
+                            ❓ General
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <form id="emailForm" class="email-form">
+                    <div class="form-group">
+                        <label for="sender">Sender Email *</label>
+                        <input
+                            type="email"
+                            id="sender"
+                            name="sender"
+                            placeholder="customer@example.com"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <input
+                            type="text"
+                            id="subject"
+                            name="subject"
+                            placeholder="Email subject"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="body">Body *</label>
+                        <textarea
+                            id="body"
+                            name="body"
+                            placeholder="Email body content"
+                            rows="8"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        ✉️ Process Email
+                    </button>
+                </form>
+
+                <div id="processingSpinner" class="spinner hidden"></div>
+            </div>
+
+            <!-- Right Panel: Results -->
+            <div class="panel right-panel">
+                <h2>Agent Response</h2>
+                <div id="resultsContainer" class="results-container hidden">
+                    <div class="result-section">
+                        <h3>Classification</h3>
+                        <div class="classification-grid">
+                            <div class="classification-item">
+                                <span class="label">Category:</span>
+                                <span id="categoryBadge" class="badge badge-default">-</span>
+                            </div>
+                            <div class="classification-item">
+                                <span class="label">Priority:</span>
+                                <span id="priorityBadge" class="badge badge-default">-</span>
+                            </div>
+                            <div class="classification-item">
+                                <span class="label">Review Required:</span>
+                                <span id="reviewBadge" class="badge badge-default">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-section">
+                        <h3>Draft Response</h3>
+                        <div id="draftResponse" class="draft-response-box"></div>
+                    </div>
+
+                    <div class="result-section">
+                        <h3>Reasoning</h3>
+                        <div id="reasoning" class="reasoning-box"></div>
+                    </div>
+
+                    <div class="result-section">
+                        <p class="success-message">✓ Email processed successfully!</p>
+                        <a href="/inbox.html" class="btn btn-secondary">
+                            View in Inbox →
+                        </a>
+                    </div>
+                </div>
+
+                <div id="emptyState" class="empty-state">
+                    <p>Submit an email to see the agent response here</p>
+                </div>
+
+                <div id="errorContainer" class="error-container hidden">
+                    <div class="error-message">
+                        <strong>Error:</strong>
+                        <span id="errorText"></span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

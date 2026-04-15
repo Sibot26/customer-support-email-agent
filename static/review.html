@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human Review - Customer Support Email Agent</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>⚠️ Human Review Queue</h1>
+                <nav class="nav">
+                    <a href="/" class="nav-link">Tester</a>
+                    <a href="/inbox.html" class="nav-link">Inbox</a>
+                    <a href="/dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="/review.html" class="nav-link active">Review</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-content inbox-layout">
+            <!-- Left: pending list -->
+            <div class="panel left-panel email-list-panel">
+                <div class="panel-header">
+                    <h2>Pending Reviews</h2>
+                    <span id="pendingCount" class="email-count">0</span>
+                </div>
+                <div class="email-list-container">
+                    <div id="emptyPending" class="empty-state">
+                        <p>No emails pending review 🎉</p>
+                    </div>
+                    <div id="pendingList" class="email-list"></div>
+                </div>
+            </div>
+
+            <!-- Right: review detail -->
+            <div class="panel right-panel email-detail-panel">
+                <div id="reviewEmpty" class="empty-state">
+                    <p>Select an email to review</p>
+                </div>
+
+                <div id="reviewDetail" class="detail-container hidden">
+                    <div class="detail-header">
+                        <h2 id="rvSubject"></h2>
+                        <span id="rvPriorityBadge" class="badge badge-default"></span>
+                    </div>
+
+                    <div class="detail-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">From:</span>
+                            <span id="rvSender" class="meta-value"></span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Category:</span>
+                            <span id="rvCategory" class="meta-value"></span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Received:</span>
+                            <span id="rvDate" class="meta-value"></span>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Original Email</h3>
+                        <div id="rvBody" class="email-body-box"></div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Agent Reasoning</h3>
+                        <div id="rvReasoning" class="reasoning-box"></div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Draft Response</h3>
+                        <div class="form-group">
+                            <label for="rvEditedResponse">Edit before sending (optional)</label>
+                            <textarea id="rvEditedResponse" rows="8" class="review-textarea"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <div class="form-group">
+                            <label for="rvNote">Reviewer Note (optional)</label>
+                            <input type="text" id="rvNote" placeholder="Add a note for the record..." />
+                        </div>
+                        <div class="review-actions">
+                            <button id="rvApproveBtn" class="btn btn-success">✓ Approve & Send</button>
+                            <button id="rvRejectBtn" class="btn btn-danger">✗ Reject</button>
+                        </div>
+                        <div id="rvResult" class="review-result hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/review.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inbox - Customer Support Email Agent</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📬 Email Inbox</h1>
+                <nav class="nav">
+                    <a href="/" class="nav-link">Tester</a>
+                    <a href="/inbox.html" class="nav-link active">Inbox</a>
+                    <a href="/dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="/review.html" class="nav-link">
+                        Review
+                        <span id="pendingBadge" class="pending-count hidden">0</span>
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content inbox-layout">
+            <!-- Left Panel: Email List -->
+            <div class="panel left-panel email-list-panel">
+                <div class="panel-header">
+                    <h2>Emails</h2>
+                    <span id="emailCount" class="email-count">0</span>
+                </div>
+
+                <div id="emailListContainer" class="email-list-container">
+                    <div id="emptyInbox" class="empty-state">
+                        <p>No emails yet. <a href="/">Send a test email</a></p>
+                    </div>
+                    <div id="emailList" class="email-list"></div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Email Details -->
+            <div class="panel right-panel email-detail-panel">
+                <div id="detailEmpty" class="empty-state">
+                    <p>Select an email to view details</p>
+                </div>
+
+                <div id="detailContainer" class="detail-container hidden">
+                    <div class="detail-header">
+                        <h2 id="detailSubject"></h2>
+                        <button id="deleteBtn" class="btn btn-danger btn-small">Delete</button>
+                    </div>
+
+                    <div class="detail-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">From:</span>
+                            <span id="detailSender" class="meta-value"></span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Date:</span>
+                            <span id="detailDate" class="meta-value"></span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Message ID:</span>
+                            <span id="detailMessageId" class="meta-value"></span>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Email Body</h3>
+                        <div id="detailBody" class="email-body-box"></div>
+                    </div>
+
+                    <div id="agentOutputSection" class="detail-section agent-output">
+                        <h3>Agent Output</h3>
+
+                        <div id="processingStatus" class="processing-status">
+                            <p>Loading agent response...</p>
+                        </div>
+
+                        <div id="agentOutput" class="hidden">
+                            <div class="classification-section">
+                                <h4>Classification</h4>
+                                <div class="classification-grid">
+                                    <div class="classification-item">
+                                        <span class="label">Category:</span>
+                                        <span id="detailCategory" class="badge badge-default">-</span>
+                                    </div>
+                                    <div class="classification-item">
+                                        <span class="label">Priority:</span>
+                                        <span id="detailPriority" class="badge badge-default">-</span>
+                                    </div>
+                                    <div class="classification-item">
+                                        <span class="label">Review Required:</span>
+                                        <span id="detailReview" class="badge badge-default">-</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="draft-section">
+                                <h4>Draft Response</h4>
+                                <div id="detailDraft" class="draft-response-box"></div>
+                            </div>
+
+                            <div class="reasoning-section">
+                                <h4>Reasoning</h4>
+                                <div id="detailReasoning" class="reasoning-box"></div>
+                            </div>
+
+                            <div id="contextSection" class="context-section hidden">
+                                <h4>Retrieved Context</h4>
+                                <div id="detailContext" class="context-box"></div>
+                            </div>
+
+                            <!-- Human Review Panel (shown only when flagged) -->
+                            <div id="reviewPanel" class="review-panel hidden">
+                                <h4>⚠️ Human Review Required</h4>
+
+                                <!-- Review status (shown after decision made) -->
+                                <div id="reviewStatus" class="review-status hidden"></div>
+
+                                <!-- Review form (shown when pending) -->
+                                <div id="reviewForm">
+                                    <div class="form-group">
+                                        <label for="editedResponse">Edit Draft Response (optional)</label>
+                                        <textarea id="editedResponse" rows="6" class="review-textarea"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="reviewerNote">Reviewer Note (optional)</label>
+                                        <input type="text" id="reviewerNote" placeholder="Add a note..." />
+                                    </div>
+                                    <div class="review-actions">
+                                        <button id="approveBtn" class="btn btn-success">✓ Approve & Send</button>
+                                        <button id="rejectBtn" class="btn btn-danger">✗ Reject</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div id="errorDetail" class="error-container hidden">
+                    <div class="error-message">
+                        <strong>Error:</strong>
+                        <span id="errorDetailText"></span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/inbox.js"></script>
+</body>
+</html>

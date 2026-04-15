@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Customer Support Email Agent</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        .stat-value { font-size: 36px; font-weight: 700; color: var(--primary-color); }
+        .stat-label { font-size: 13px; color: var(--text-light); margin-top: 4px; }
+        .stat-card.warning .stat-value { color: #e65100; }
+        .stat-card.success .stat-value { color: var(--success-color); }
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+        }
+        .chart-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow);
+        }
+        .chart-card h3 { margin-bottom: var(--spacing-md); font-size: 15px; color: var(--text-dark); }
+        .chart-card.full-width { grid-column: 1 / -1; }
+        .dashboard-main {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--spacing-lg);
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        @media (max-width: 768px) {
+            .charts-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>📊 Dashboard</h1>
+                <nav class="nav">
+                    <a href="/" class="nav-link">Tester</a>
+                    <a href="/inbox.html" class="nav-link">Inbox</a>
+                    <a href="/review.html" class="nav-link">Review</a>
+                    <a href="/dashboard.html" class="nav-link active">Dashboard</a>
+                </nav>
+            </div>
+        </header>
+
+        <div class="dashboard-main">
+            <!-- KPI Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalEmails">—</div>
+                    <div class="stat-label">Total Emails</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-value" id="pendingReviews">—</div>
+                    <div class="stat-label">Pending Reviews</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-value" id="autoSent">—</div>
+                    <div class="stat-label">Auto-Sent</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalReviewed">—</div>
+                    <div class="stat-label">Reviewed</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-value" id="approved">—</div>
+                    <div class="stat-label">Approved</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="rejected">—</div>
+                    <div class="stat-label">Rejected</div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-grid">
+                <div class="chart-card full-width">
+                    <h3>Emails per Day (Last 14 Days)</h3>
+                    <canvas id="emailsPerDayChart" height="80"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Emails by Category</h3>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Emails by Priority</h3>
+                    <canvas id="priorityChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

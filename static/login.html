@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Customer Support Email Agent</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body { display: flex; align-items: center; justify-content: center; background: #f0f4f8; }
+        .login-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+        }
+        .login-logo { text-align: center; font-size: 40px; margin-bottom: 8px; }
+        .login-title { text-align: center; font-size: 22px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+        .login-subtitle { text-align: center; color: var(--text-light); font-size: 14px; margin-bottom: 28px; }
+        .login-card .form-group { margin-bottom: 16px; }
+        .login-error { display: none; background: #f8d7da; color: #721c24; padding: 10px 14px; border-radius: 6px; font-size: 14px; margin-bottom: 16px; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="login-logo">🔐</div>
+        <div class="login-title">Customer Support Agent</div>
+        <div class="login-subtitle">Sign in to access the dashboard</div>
+
+        <div id="loginError" class="login-error"></div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="admin" required autofocus />
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="••••••••" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Sign In</button>
+        </form>
+    </div>
+
+    <script>
+        // Redirect if already logged in
+        if (localStorage.getItem("auth_token")) {
+            window.location.href = "/";
+        }
+
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById("loginBtn");
+            const errEl = document.getElementById("loginError");
+            errEl.style.display = "none";
+            btn.textContent = "Signing in...";
+            btn.disabled = true;
+
+            try {
+                const res = await fetch("/api/v1/auth/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        username: document.getElementById("username").value,
+                        password: document.getElementById("password").value,
+                    }),
+                });
+
+                if (!res.ok) {
+                    const data = await res.json();
+                    throw new Error(data.detail || "Login failed");
+                }
+
+                const data = await res.json();
+                localStorage.setItem("auth_token", data.access_token);
+                localStorage.setItem("auth_username", data.username);
+
+                const redirect = new URLSearchParams(window.location.search).get("next") || "/";
+                window.location.href = redirect;
+            } catch (err) {
+                errEl.textContent = err.message;
+                errEl.style.display = "block";
+                btn.textContent = "Sign In";
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
